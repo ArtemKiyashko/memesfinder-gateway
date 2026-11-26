@@ -1,6 +1,8 @@
 ﻿using System;
+using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Text.Unicode;
 
 namespace MemesFinderGateway.Extensions
 {
@@ -8,6 +10,7 @@ namespace MemesFinderGateway.Extensions
 	{
 		private static readonly JsonSerializerOptions TelegramJsonOptions = new()
 		{
+			Encoder = JavaScriptEncoder.Create(UnicodeRanges.BasicLatin, UnicodeRanges.Cyrillic),
 			PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower,
 			DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingDefault
 		};
